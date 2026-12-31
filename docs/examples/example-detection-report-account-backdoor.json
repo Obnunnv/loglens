@@ -1,0 +1,338 @@
+{
+  "schema": "loglens.report/v1",
+  "id": "rpt_26c7c37d-9bcf-4202-9252-fc9f72b560ff",
+  "title": "Detection report: New account 'svcmon' granted elevated privileges",
+  "scope": "detection",
+  "generated_at": "2026-12-30T12:00:00.000Z",
+  "generated_by": "LogLens Example Generator",
+  "evidence_vs_conclusions": {
+    "evidence": "Raw log evidence consists of the original imported files (preserved byte-for-byte in evidence storage) and the verbatim raw records shown in the Evidence section. Normalized event fields are a convenience interpretation of those records.",
+    "conclusions": "Automated conclusions consist of detection findings, explanations, confidence, priority, and summaries produced by LogLens rules. They are heuristic leads, not confirmed facts. Only an analyst can confirm an incident, and analyst triage status is shown alongside each finding."
+  },
+  "investigation": {
+    "id": "inv_9f120e7f-62d1-4413-aaff-154aebb75171",
+    "name": "Operation Quiet Harbor — Lab Investigation",
+    "description": "Mixed lab dataset for LogLens: normal Linux and Windows activity alongside an external SSH/RDP password-guessing sequence, suspicious privileged commands, a newly created backdoor account, a suspicious service installation, encoded PowerShell, C2-style network traffic, and an audit log clear. Includes benign activity that may legitimately trigger findings so false-positive triage can be practiced.",
+    "status": "open",
+    "correlation_window_minutes": 30,
+    "created_at": "2026-12-31T02:31:53.602Z",
+    "updated_at": "2026-12-31T02:31:53.683Z"
+  },
+  "summary": {
+    "event_count": 2,
+    "detection_count": 1,
+    "active_detection_count": 1,
+    "confirmed_detection_count": 0,
+    "false_positive_count": 0,
+    "import_count": 7,
+    "event_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 1,
+      "info": 0
+    },
+    "detection_severity": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "detection_status": {
+      "open": 1,
+      "investigating": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "closed": 0
+    },
+    "detections_by_rule": [
+      {
+        "rule_id": "suspicious-account-activity",
+        "count": 1
+      }
+    ],
+    "imports": [
+      {
+        "id": "imp_5a31e176-0de0-4611-87fb-0ee08fb3c3c6",
+        "filename": "linux-auth.log",
+        "format": "linux_auth",
+        "status": "completed",
+        "total_records": 46,
+        "imported_count": 46,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.602Z",
+        "completed_at": "2026-12-31T02:31:53.618Z"
+      },
+      {
+        "id": "imp_63e9b3f6-9d6c-4ec2-8cbe-860ed0be6802",
+        "filename": "linux-syslog.log",
+        "format": "linux_syslog",
+        "status": "completed",
+        "total_records": 38,
+        "imported_count": 38,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.603Z",
+        "completed_at": "2026-12-31T02:31:53.627Z"
+      },
+      {
+        "id": "imp_71b47912-7e9f-489b-ae01-19768645bf04",
+        "filename": "windows-security-events.json",
+        "format": "windows_json",
+        "status": "completed",
+        "total_records": 30,
+        "imported_count": 30,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.604Z",
+        "completed_at": "2026-12-31T02:31:53.640Z"
+      },
+      {
+        "id": "imp_67befea8-f024-4a20-8b5a-59c011e6d10f",
+        "filename": "windows-system-events.xml",
+        "format": "windows_xml",
+        "status": "completed",
+        "total_records": 7,
+        "imported_count": 7,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.605Z",
+        "completed_at": "2026-12-31T02:31:53.647Z"
+      },
+      {
+        "id": "imp_27e0718c-6c02-44f1-bb74-ead35258e6af",
+        "filename": "app-network.jsonl",
+        "format": "jsonl",
+        "status": "completed",
+        "total_records": 14,
+        "imported_count": 14,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.606Z",
+        "completed_at": "2026-12-31T02:31:53.654Z"
+      },
+      {
+        "id": "imp_b67467c7-7e76-4e78-8b3d-c16e85e2dc8e",
+        "filename": "generic-security.log",
+        "format": "kv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.607Z",
+        "completed_at": "2026-12-31T02:31:53.661Z"
+      },
+      {
+        "id": "imp_d843e184-48bd-4fe7-95f8-28ba9727bcf6",
+        "filename": "cloud-audit.csv",
+        "format": "csv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.608Z",
+        "completed_at": "2026-12-31T02:31:53.668Z"
+      }
+    ],
+    "summary_text": "This report covers investigation \"Operation Quiet Harbor — Lab Investigation\" and 2 normalized event(s) from 7 import(s). LogLens generated 1 automated detection finding(s): 1 currently active, 1 rated high or critical, 0 marked confirmed by an analyst, and 0 marked false positive. Highest-priority automated leads: \"New account 'svcmon' granted elevated privileges\" (P1 – Critical, confidence 89%). Automated findings are heuristic leads derived from log patterns. They are not confirmed security incidents unless an analyst has explicitly triaged and confirmed them. Validate conclusions against the raw log evidence, change records, and endpoint or network context.",
+    "top_findings": [
+      {
+        "id": 7,
+        "title": "New account 'svcmon' granted elevated privileges",
+        "severity": "critical",
+        "priority_label": "P1 – Critical",
+        "confidence": 89,
+        "status": "open"
+      }
+    ]
+  },
+  "detections": [
+    {
+      "id": 7,
+      "rule_id": "suspicious-account-activity",
+      "rule_name": "Suspicious account activity",
+      "severity": "critical",
+      "confidence": 89,
+      "confidence_label": "High",
+      "priority_score": 89,
+      "priority_label": "P1 – Critical",
+      "status": "open",
+      "title": "New account 'svcmon' granted elevated privileges",
+      "description": "Flags high-risk account lifecycle changes: newly created accounts that immediately receive root/administrator privileges or log in from an external address, accounts created and deleted within a short window, bursts of account changes, and audit log clearing. Legitimate provisioning can match these patterns, so each finding requires analyst review.",
+      "explanation": "Account 'svcmon' was created at 2026-12-28T02:26:31.000Z by 'svcmon' on web-01. Within 30 minutes, the new account was created with UID 0 (shell /bin/bash); a password was set or changed for the account at 2026-12-28T02:27:05.000Z. Creating an account and immediately granting it high privileges or using it remotely is consistent with persistence or backdoor establishment (MITRE ATT&CK T1136/T1098), but it can also be legitimate onboarding. Verify the change against an approved provisioning request and the actor's normal duties.",
+      "evidence_summary": "Account 'svcmon' created at 2026-12-28T02:26:31.000Z with UID 0; 0 privileged group addition(s), 1 password change(s), 0 external login(s) followed within 30 minutes.",
+      "entities": {
+        "usernames": [
+          "svcmon"
+        ],
+        "ips": [],
+        "hosts": [
+          "web-01"
+        ],
+        "services": [],
+        "processes": [],
+        "actions": [
+          "user_created",
+          "password_changed"
+        ]
+      },
+      "first_seen": "2026-12-28T02:26:31.000Z",
+      "last_seen": "2026-12-28T02:27:05.000Z",
+      "event_count": 2,
+      "evidence_event_ids": [
+        19,
+        20
+      ],
+      "triaged_at": null,
+      "updated_at": "2026-12-31T02:31:53.668Z"
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": 19,
+      "timestamp": "2026-12-28T02:26:31.000Z",
+      "ts_ms": 1798424791000,
+      "event_type": "account",
+      "action": "user_created",
+      "outcome": "success",
+      "severity": "high",
+      "username": "svcmon",
+      "actor": "svcmon",
+      "target_user": "svcmon",
+      "hostname": "web-01",
+      "source_ip": null,
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "new user: name=svcmon, UID=0, GID=0, home=/home/svcmon, shell=/bin/bash, from=/dev/pts/2",
+      "detections": [
+        {
+          "id": 7,
+          "title": "New account 'svcmon' granted elevated privileges",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "event_id": 20,
+      "timestamp": "2026-12-28T02:27:05.000Z",
+      "ts_ms": 1798424825000,
+      "event_type": "account",
+      "action": "password_changed",
+      "outcome": "success",
+      "severity": "low",
+      "username": "svcmon",
+      "actor": "svcmon",
+      "target_user": "svcmon",
+      "hostname": "web-01",
+      "source_ip": null,
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "password changed for svcmon",
+      "detections": [
+        {
+          "id": 7,
+          "title": "New account 'svcmon' granted elevated privileges",
+          "severity": "critical"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 19,
+      "timestamp": "2026-12-28T02:26:31.000Z",
+      "timestamp_raw": "Dec 28 02:26:31",
+      "source_type": "linux_auth",
+      "source": "useradd",
+      "hostname": "web-01",
+      "username": "svcmon",
+      "actor": "svcmon",
+      "target_user": "svcmon",
+      "source_ip": null,
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "action": "user_created",
+      "outcome": "success",
+      "event_type": "account",
+      "severity": "high",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "new user: name=svcmon, UID=0, GID=0, home=/home/svcmon, shell=/bin/bash, from=/dev/pts/2",
+      "review_status": "unreviewed",
+      "line_number": 19,
+      "fields": {
+        "program": "useradd",
+        "pid": "2211",
+        "uid": 0,
+        "gid": 0,
+        "home": "/home/svcmon",
+        "shell": "/bin/bash",
+        "from": "/dev/pts/2"
+      },
+      "raw": "Dec 28 02:26:31 web-01 useradd[2211]: new user: name=svcmon, UID=0, GID=0, home=/home/svcmon, shell=/bin/bash, from=/dev/pts/2",
+      "detections": [
+        {
+          "id": 7,
+          "title": "New account 'svcmon' granted elevated privileges",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-12-28T02:27:05.000Z",
+      "timestamp_raw": "Dec 28 02:27:05",
+      "source_type": "linux_auth",
+      "source": "passwd",
+      "hostname": "web-01",
+      "username": "svcmon",
+      "actor": "svcmon",
+      "target_user": "svcmon",
+      "source_ip": null,
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "action": "password_changed",
+      "outcome": "success",
+      "event_type": "account",
+      "severity": "low",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "password changed for svcmon",
+      "review_status": "unreviewed",
+      "line_number": 20,
+      "fields": {
+        "program": "passwd",
+        "pid": "2218"
+      },
+      "raw": "Dec 28 02:27:05 web-01 passwd[2218]: password changed for svcmon",
+      "detections": [
+        {
+          "id": 7,
+          "title": "New account 'svcmon' granted elevated privileges",
+          "severity": "critical"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "limitations": {
+    "events_truncated": false,
+    "events_total": 2,
+    "events_included": 2,
+    "note": null
+  }
+}

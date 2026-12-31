@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="LogLens — a local-first security log analysis and investigation workspace for students, home labs, and security enthusiasts.">
+  <title>LogLens — Security Log Investigation</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-screen">
+      <div class="boot-mark" aria-hidden="true"></div>
+      <div class="boot-title">LogLens</div>
+      <div class="boot-sub">Loading investigation workspace…</div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="overlay-root"></div>
+  <noscript>
+    <div class="noscript">LogLens requires JavaScript. Enable JavaScript in your browser to use the investigation workspace.</div>
+  </noscript>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

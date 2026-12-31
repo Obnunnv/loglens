@@ -1,0 +1,807 @@
+{
+  "schema": "loglens.report/v1",
+  "id": "rpt_ef289aef-bbc3-4433-a759-1a7390df5ddf",
+  "title": "Detection report: Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+  "scope": "detection",
+  "generated_at": "2026-12-30T12:00:00.000Z",
+  "generated_by": "LogLens Example Generator",
+  "evidence_vs_conclusions": {
+    "evidence": "Raw log evidence consists of the original imported files (preserved byte-for-byte in evidence storage) and the verbatim raw records shown in the Evidence section. Normalized event fields are a convenience interpretation of those records.",
+    "conclusions": "Automated conclusions consist of detection findings, explanations, confidence, priority, and summaries produced by LogLens rules. They are heuristic leads, not confirmed facts. Only an analyst can confirm an incident, and analyst triage status is shown alongside each finding."
+  },
+  "investigation": {
+    "id": "inv_9f120e7f-62d1-4413-aaff-154aebb75171",
+    "name": "Operation Quiet Harbor — Lab Investigation",
+    "description": "Mixed lab dataset for LogLens: normal Linux and Windows activity alongside an external SSH/RDP password-guessing sequence, suspicious privileged commands, a newly created backdoor account, a suspicious service installation, encoded PowerShell, C2-style network traffic, and an audit log clear. Includes benign activity that may legitimately trigger findings so false-positive triage can be practiced.",
+    "status": "open",
+    "correlation_window_minutes": 30,
+    "created_at": "2026-12-31T02:31:53.602Z",
+    "updated_at": "2026-12-31T02:31:53.683Z"
+  },
+  "summary": {
+    "event_count": 9,
+    "detection_count": 1,
+    "active_detection_count": 1,
+    "confirmed_detection_count": 0,
+    "false_positive_count": 0,
+    "import_count": 7,
+    "event_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 8,
+      "low": 0,
+      "info": 1
+    },
+    "detection_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "detection_status": {
+      "open": 1,
+      "investigating": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "closed": 0
+    },
+    "detections_by_rule": [
+      {
+        "rule_id": "auth-success-after-failures",
+        "count": 1
+      }
+    ],
+    "imports": [
+      {
+        "id": "imp_5a31e176-0de0-4611-87fb-0ee08fb3c3c6",
+        "filename": "linux-auth.log",
+        "format": "linux_auth",
+        "status": "completed",
+        "total_records": 46,
+        "imported_count": 46,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.602Z",
+        "completed_at": "2026-12-31T02:31:53.618Z"
+      },
+      {
+        "id": "imp_63e9b3f6-9d6c-4ec2-8cbe-860ed0be6802",
+        "filename": "linux-syslog.log",
+        "format": "linux_syslog",
+        "status": "completed",
+        "total_records": 38,
+        "imported_count": 38,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.603Z",
+        "completed_at": "2026-12-31T02:31:53.627Z"
+      },
+      {
+        "id": "imp_71b47912-7e9f-489b-ae01-19768645bf04",
+        "filename": "windows-security-events.json",
+        "format": "windows_json",
+        "status": "completed",
+        "total_records": 30,
+        "imported_count": 30,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.604Z",
+        "completed_at": "2026-12-31T02:31:53.640Z"
+      },
+      {
+        "id": "imp_67befea8-f024-4a20-8b5a-59c011e6d10f",
+        "filename": "windows-system-events.xml",
+        "format": "windows_xml",
+        "status": "completed",
+        "total_records": 7,
+        "imported_count": 7,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.605Z",
+        "completed_at": "2026-12-31T02:31:53.647Z"
+      },
+      {
+        "id": "imp_27e0718c-6c02-44f1-bb74-ead35258e6af",
+        "filename": "app-network.jsonl",
+        "format": "jsonl",
+        "status": "completed",
+        "total_records": 14,
+        "imported_count": 14,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.606Z",
+        "completed_at": "2026-12-31T02:31:53.654Z"
+      },
+      {
+        "id": "imp_b67467c7-7e76-4e78-8b3d-c16e85e2dc8e",
+        "filename": "generic-security.log",
+        "format": "kv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.607Z",
+        "completed_at": "2026-12-31T02:31:53.661Z"
+      },
+      {
+        "id": "imp_d843e184-48bd-4fe7-95f8-28ba9727bcf6",
+        "filename": "cloud-audit.csv",
+        "format": "csv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.608Z",
+        "completed_at": "2026-12-31T02:31:53.668Z"
+      }
+    ],
+    "summary_text": "This report covers investigation \"Operation Quiet Harbor — Lab Investigation\" and 9 normalized event(s) from 7 import(s). LogLens generated 1 automated detection finding(s): 1 currently active, 1 rated high or critical, 0 marked confirmed by an analyst, and 0 marked false positive. Highest-priority automated leads: \"Successful login for 'svc-backup' after 8 failures from 203.0.113.45\" (P1 – Critical, confidence 90%). Automated findings are heuristic leads derived from log patterns. They are not confirmed security incidents unless an analyst has explicitly triaged and confirmed them. Validate conclusions against the raw log evidence, change records, and endpoint or network context.",
+    "top_findings": [
+      {
+        "id": 4,
+        "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+        "severity": "high",
+        "priority_label": "P1 – Critical",
+        "confidence": 90,
+        "status": "open"
+      }
+    ]
+  },
+  "detections": [
+    {
+      "id": 4,
+      "rule_id": "auth-success-after-failures",
+      "rule_name": "Successful authentication after repeated failures",
+      "severity": "high",
+      "confidence": 90,
+      "confidence_label": "High",
+      "priority_score": 72,
+      "priority_label": "P1 – Critical",
+      "status": "open",
+      "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+      "description": "Flags a successful authentication that follows a cluster of failed attempts for the same account (and, when available, the same source IP) inside a configurable lookback window. This pattern can indicate a successful password guess or credential stuffing attempt, or simply a user who mistyped a password before succeeding.",
+      "explanation": "Between 2026-12-28T02:14:02.000Z and 2026-12-28T02:20:04.000Z, 8 failed authentication events for 'svc-backup' were followed by a successful authentication from 203.0.113.45. All failures occurred inside the 15 minutes lookback window and matched the successful login source when source addresses were present. The successful login came from an address outside private/loopback ranges. This sequence can indicate that a password was guessed or that valid credentials were used after credential stuffing, but it can also be a legitimate user recovering from typos or a service retrying after a credential rotation. Treat it as an investigation lead, not a confirmed compromise.",
+      "evidence_summary": "8 failed attempts followed by a successful login for 'svc-backup' from 203.0.113.45 within 15 minutes.",
+      "entities": {
+        "usernames": [
+          "svc-backup"
+        ],
+        "ips": [
+          "203.0.113.45"
+        ],
+        "hosts": [
+          "web-01"
+        ],
+        "services": [],
+        "processes": [],
+        "actions": [
+          "ssh_login_failed",
+          "ssh_login_success"
+        ]
+      },
+      "first_seen": "2026-12-28T02:14:02.000Z",
+      "last_seen": "2026-12-28T02:20:04.000Z",
+      "event_count": 9,
+      "evidence_event_ids": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13
+      ],
+      "triaged_at": null,
+      "updated_at": "2026-12-31T02:31:53.668Z"
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": 2,
+      "timestamp": "2026-12-28T02:14:02.000Z",
+      "ts_ms": 1798424042000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39210 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 4,
+      "timestamp": "2026-12-28T02:14:41.000Z",
+      "ts_ms": 1798424081000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39217 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 5,
+      "timestamp": "2026-12-28T02:15:18.000Z",
+      "ts_ms": 1798424118000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39224 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 6,
+      "timestamp": "2026-12-28T02:16:05.000Z",
+      "ts_ms": 1798424165000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39231 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 8,
+      "timestamp": "2026-12-28T02:16:50.000Z",
+      "ts_ms": 1798424210000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39238 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 9,
+      "timestamp": "2026-12-28T02:17:33.000Z",
+      "ts_ms": 1798424253000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39245 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 10,
+      "timestamp": "2026-12-28T02:18:21.000Z",
+      "ts_ms": 1798424301000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39252 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 11,
+      "timestamp": "2026-12-28T02:19:09.000Z",
+      "ts_ms": 1798424349000,
+      "event_type": "authentication",
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "severity": "medium",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Failed password for svc-backup from 203.0.113.45 port 39259 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "event_id": 13,
+      "timestamp": "2026-12-28T02:20:04.000Z",
+      "ts_ms": 1798424404000,
+      "event_type": "authentication",
+      "action": "ssh_login_success",
+      "outcome": "success",
+      "severity": "info",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "hostname": "web-01",
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "service_name": null,
+      "process_name": null,
+      "summary": "Accepted password for svc-backup from 203.0.113.45 port 39612 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 2,
+      "timestamp": "2026-12-28T02:14:02.000Z",
+      "timestamp_raw": "Dec 28 02:14:02",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39210,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39210 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 2,
+      "fields": {
+        "program": "sshd",
+        "pid": "912",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:14:02 web-01 sshd[912]: Failed password for svc-backup from 203.0.113.45 port 39210 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-12-28T02:14:41.000Z",
+      "timestamp_raw": "Dec 28 02:14:41",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39217,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39217 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 4,
+      "fields": {
+        "program": "sshd",
+        "pid": "915",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:14:41 web-01 sshd[915]: Failed password for svc-backup from 203.0.113.45 port 39217 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-12-28T02:15:18.000Z",
+      "timestamp_raw": "Dec 28 02:15:18",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39224,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39224 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 5,
+      "fields": {
+        "program": "sshd",
+        "pid": "918",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:15:18 web-01 sshd[918]: Failed password for svc-backup from 203.0.113.45 port 39224 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-12-28T02:16:05.000Z",
+      "timestamp_raw": "Dec 28 02:16:05",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39231,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39231 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 6,
+      "fields": {
+        "program": "sshd",
+        "pid": "921",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:16:05 web-01 sshd[921]: Failed password for svc-backup from 203.0.113.45 port 39231 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-12-28T02:16:50.000Z",
+      "timestamp_raw": "Dec 28 02:16:50",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39238,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39238 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 8,
+      "fields": {
+        "program": "sshd",
+        "pid": "924",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:16:50 web-01 sshd[924]: Failed password for svc-backup from 203.0.113.45 port 39238 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-12-28T02:17:33.000Z",
+      "timestamp_raw": "Dec 28 02:17:33",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39245,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39245 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 9,
+      "fields": {
+        "program": "sshd",
+        "pid": "927",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:17:33 web-01 sshd[927]: Failed password for svc-backup from 203.0.113.45 port 39245 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-12-28T02:18:21.000Z",
+      "timestamp_raw": "Dec 28 02:18:21",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39252,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39252 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 10,
+      "fields": {
+        "program": "sshd",
+        "pid": "930",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:18:21 web-01 sshd[930]: Failed password for svc-backup from 203.0.113.45 port 39252 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-12-28T02:19:09.000Z",
+      "timestamp_raw": "Dec 28 02:19:09",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39259,
+      "destination_port": null,
+      "action": "ssh_login_failed",
+      "outcome": "failure",
+      "event_type": "authentication",
+      "severity": "medium",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Failed password for svc-backup from 203.0.113.45 port 39259 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 11,
+      "fields": {
+        "program": "sshd",
+        "pid": "933",
+        "auth_method": "password",
+        "invalid_user": false
+      },
+      "raw": "Dec 28 02:19:09 web-01 sshd[933]: Failed password for svc-backup from 203.0.113.45 port 39259 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-12-28T02:20:04.000Z",
+      "timestamp_raw": "Dec 28 02:20:04",
+      "source_type": "linux_auth",
+      "source": "sshd",
+      "hostname": "web-01",
+      "username": "svc-backup",
+      "actor": "svc-backup",
+      "target_user": null,
+      "source_ip": "203.0.113.45",
+      "destination_ip": null,
+      "source_port": 39612,
+      "destination_port": null,
+      "action": "ssh_login_success",
+      "outcome": "success",
+      "event_type": "authentication",
+      "severity": "info",
+      "event_id": null,
+      "logon_type": null,
+      "process_name": null,
+      "command": null,
+      "service_name": null,
+      "message": "Accepted password for svc-backup from 203.0.113.45 port 39612 ssh2",
+      "review_status": "unreviewed",
+      "line_number": 13,
+      "fields": {
+        "program": "sshd",
+        "pid": "948",
+        "auth_method": "password"
+      },
+      "raw": "Dec 28 02:20:04 web-01 sshd[948]: Accepted password for svc-backup from 203.0.113.45 port 39612 ssh2",
+      "detections": [
+        {
+          "id": 4,
+          "title": "Successful login for 'svc-backup' after 8 failures from 203.0.113.45",
+          "severity": "high"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "limitations": {
+    "events_truncated": false,
+    "events_total": 9,
+    "events_included": 9,
+    "note": null
+  }
+}

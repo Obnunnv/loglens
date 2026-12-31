@@ -1,0 +1,282 @@
+{
+  "schema": "loglens.report/v1",
+  "id": "rpt_d30cf625-8dec-4193-84e0-c8be972df3ee",
+  "title": "Detection report: Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal",
+  "scope": "detection",
+  "generated_at": "2026-12-30T12:00:00.000Z",
+  "generated_by": "LogLens Example Generator",
+  "evidence_vs_conclusions": {
+    "evidence": "Raw log evidence consists of the original imported files (preserved byte-for-byte in evidence storage) and the verbatim raw records shown in the Evidence section. Normalized event fields are a convenience interpretation of those records.",
+    "conclusions": "Automated conclusions consist of detection findings, explanations, confidence, priority, and summaries produced by LogLens rules. They are heuristic leads, not confirmed facts. Only an analyst can confirm an incident, and analyst triage status is shown alongside each finding."
+  },
+  "investigation": {
+    "id": "inv_9f120e7f-62d1-4413-aaff-154aebb75171",
+    "name": "Operation Quiet Harbor — Lab Investigation",
+    "description": "Mixed lab dataset for LogLens: normal Linux and Windows activity alongside an external SSH/RDP password-guessing sequence, suspicious privileged commands, a newly created backdoor account, a suspicious service installation, encoded PowerShell, C2-style network traffic, and an audit log clear. Includes benign activity that may legitimately trigger findings so false-positive triage can be practiced.",
+    "status": "open",
+    "correlation_window_minutes": 30,
+    "created_at": "2026-12-31T02:31:53.602Z",
+    "updated_at": "2026-12-31T02:31:53.683Z"
+  },
+  "summary": {
+    "event_count": 1,
+    "detection_count": 1,
+    "active_detection_count": 1,
+    "confirmed_detection_count": 0,
+    "false_positive_count": 0,
+    "import_count": 7,
+    "event_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0
+    },
+    "detection_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "detection_status": {
+      "open": 1,
+      "investigating": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "closed": 0
+    },
+    "detections_by_rule": [
+      {
+        "rule_id": "unexpected-service-activity",
+        "count": 1
+      }
+    ],
+    "imports": [
+      {
+        "id": "imp_5a31e176-0de0-4611-87fb-0ee08fb3c3c6",
+        "filename": "linux-auth.log",
+        "format": "linux_auth",
+        "status": "completed",
+        "total_records": 46,
+        "imported_count": 46,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.602Z",
+        "completed_at": "2026-12-31T02:31:53.618Z"
+      },
+      {
+        "id": "imp_63e9b3f6-9d6c-4ec2-8cbe-860ed0be6802",
+        "filename": "linux-syslog.log",
+        "format": "linux_syslog",
+        "status": "completed",
+        "total_records": 38,
+        "imported_count": 38,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.603Z",
+        "completed_at": "2026-12-31T02:31:53.627Z"
+      },
+      {
+        "id": "imp_71b47912-7e9f-489b-ae01-19768645bf04",
+        "filename": "windows-security-events.json",
+        "format": "windows_json",
+        "status": "completed",
+        "total_records": 30,
+        "imported_count": 30,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.604Z",
+        "completed_at": "2026-12-31T02:31:53.640Z"
+      },
+      {
+        "id": "imp_67befea8-f024-4a20-8b5a-59c011e6d10f",
+        "filename": "windows-system-events.xml",
+        "format": "windows_xml",
+        "status": "completed",
+        "total_records": 7,
+        "imported_count": 7,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.605Z",
+        "completed_at": "2026-12-31T02:31:53.647Z"
+      },
+      {
+        "id": "imp_27e0718c-6c02-44f1-bb74-ead35258e6af",
+        "filename": "app-network.jsonl",
+        "format": "jsonl",
+        "status": "completed",
+        "total_records": 14,
+        "imported_count": 14,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.606Z",
+        "completed_at": "2026-12-31T02:31:53.654Z"
+      },
+      {
+        "id": "imp_b67467c7-7e76-4e78-8b3d-c16e85e2dc8e",
+        "filename": "generic-security.log",
+        "format": "kv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.607Z",
+        "completed_at": "2026-12-31T02:31:53.661Z"
+      },
+      {
+        "id": "imp_d843e184-48bd-4fe7-95f8-28ba9727bcf6",
+        "filename": "cloud-audit.csv",
+        "format": "csv",
+        "status": "completed",
+        "total_records": 11,
+        "imported_count": 11,
+        "duplicate_count": 0,
+        "malformed_count": 0,
+        "created_at": "2026-12-31T02:31:53.608Z",
+        "completed_at": "2026-12-31T02:31:53.668Z"
+      }
+    ],
+    "summary_text": "This report covers investigation \"Operation Quiet Harbor — Lab Investigation\" and 1 normalized event(s) from 7 import(s). LogLens generated 1 automated detection finding(s): 1 currently active, 1 rated high or critical, 0 marked confirmed by an analyst, and 0 marked false positive. Highest-priority automated leads: \"Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal\" (P2 – High, confidence 80%). Automated findings are heuristic leads derived from log patterns. They are not confirmed security incidents unless an analyst has explicitly triaged and confirmed them. Validate conclusions against the raw log evidence, change records, and endpoint or network context.",
+    "top_findings": [
+      {
+        "id": 18,
+        "title": "Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal",
+        "severity": "high",
+        "priority_label": "P2 – High",
+        "confidence": 80,
+        "status": "open"
+      }
+    ]
+  },
+  "detections": [
+    {
+      "id": 18,
+      "rule_id": "unexpected-service-activity",
+      "rule_name": "Unexpected service activity",
+      "severity": "high",
+      "confidence": 80,
+      "confidence_label": "Moderate",
+      "priority_score": 64,
+      "priority_label": "P2 – High",
+      "status": "open",
+      "title": "Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal",
+      "description": "Flags service installations (especially from suspicious paths or with suspicious names), disruptive state changes (stop, failure, disable) for security-sensitive services, suspicious service names or paths, and bursts of service state changes on one host. Routine starts and reloads of security-sensitive services are deliberately ignored to limit noise. Service changes are common during maintenance, so findings are investigative leads rather than confirmed persistence.",
+      "explanation": "A new service 'WinUpdateHelper' was installed at 2026-12-28T02:44:12.000Z on DC-01.lab.internal under account 'LocalSystem'. Red flags: the service binary or command references a suspicious path or interpreter. Observed binary/command: \"C:\\Users\\Public\\updater.exe --silent\". Verify the service against approved software deployment and change records; service installation alone is not proof of compromise.",
+      "evidence_summary": "Service 'WinUpdateHelper' installed on DC-01.lab.internal with suspicious indicators.",
+      "entities": {
+        "usernames": [
+          "LocalSystem"
+        ],
+        "ips": [],
+        "hosts": [
+          "DC-01.lab.internal"
+        ],
+        "services": [
+          "WinUpdateHelper"
+        ],
+        "processes": [],
+        "actions": [
+          "windows_service_installed"
+        ]
+      },
+      "first_seen": "2026-12-28T02:44:12.000Z",
+      "last_seen": "2026-12-28T02:44:12.000Z",
+      "event_count": 1,
+      "evidence_event_ids": [
+        115
+      ],
+      "triaged_at": null,
+      "updated_at": "2026-12-31T02:31:53.668Z"
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": 115,
+      "timestamp": "2026-12-28T02:44:12.000Z",
+      "ts_ms": 1798425852000,
+      "event_type": "service",
+      "action": "windows_service_installed",
+      "outcome": "success",
+      "severity": "medium",
+      "username": "LocalSystem",
+      "actor": "LocalSystem",
+      "target_user": null,
+      "hostname": "DC-01.lab.internal",
+      "source_ip": null,
+      "destination_ip": null,
+      "service_name": "WinUpdateHelper",
+      "process_name": null,
+      "summary": "A service 'WinUpdateHelper' was installed on DC-01.lab.internal (C:\\Users\\Public\\updater.exe --silent)",
+      "detections": [
+        {
+          "id": 18,
+          "title": "Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal",
+          "severity": "high"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 115,
+      "timestamp": "2026-12-28T02:44:12.000Z",
+      "timestamp_raw": "2026-12-28T02:44:12.0000000Z",
+      "source_type": "windows_event",
+      "source": "System",
+      "hostname": "DC-01.lab.internal",
+      "username": "LocalSystem",
+      "actor": "LocalSystem",
+      "target_user": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "source_port": null,
+      "destination_port": null,
+      "action": "windows_service_installed",
+      "outcome": "success",
+      "event_type": "service",
+      "severity": "medium",
+      "event_id": "7045",
+      "logon_type": null,
+      "process_name": null,
+      "command": "C:\\Users\\Public\\updater.exe --silent",
+      "service_name": "WinUpdateHelper",
+      "message": "A service 'WinUpdateHelper' was installed on DC-01.lab.internal (C:\\Users\\Public\\updater.exe --silent)",
+      "review_status": "unreviewed",
+      "line_number": 3,
+      "fields": {
+        "ServiceName": "WinUpdateHelper",
+        "ImagePath": "C:\\Users\\Public\\updater.exe --silent",
+        "ServiceType": "user mode service",
+        "StartType": "auto start",
+        "AccountName": "LocalSystem",
+        "provider": "Service Control Manager",
+        "channel": "System",
+        "record_id": "88213",
+        "level": "4",
+        "task": "0",
+        "keywords": "0x8080000000000000",
+        "image_path": "C:\\Users\\Public\\updater.exe --silent",
+        "service_type": "user mode service",
+        "start_type": "auto start",
+        "account_name": "LocalSystem"
+      },
+      "raw": "<Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\">\n    <System>\n      <Provider Name=\"Service Control Manager\" Guid=\"{555908d1-a6d7-4695-8e1e-26931d2012f4}\" EventSourceName=\"Service Control Manager\"/>\n      <EventID Qualifiers=\"16384\">7045</EventID>\n      <Version>0</Version>\n      <Level>4</Level>\n      <Task>0</Task>\n      <Opcode>0</Opcode>\n      <Keywords>0x8080000000000000</Keywords>\n      <TimeCreated SystemTime=\"2026-12-28T02:44:12.0000000Z\"/>\n      <EventRecordID>88213</EventRecordID>\n      <Correlator/>\n      <Execution ProcessID=\"752\" ThreadID=\"812\"/>\n      <Channel>System</Channel>\n      <Computer>DC-01.lab.internal</Computer>\n      <Security UserID=\"S-1-5-18\"/>\n    </System>\n    <EventData>\n      <Data Name=\"ServiceName\">WinUpdateHelper</Data>\n      <Data Name=\"ImagePath\">C:\\Users\\Public\\updater.exe --silent</Data>\n      <Data Name=\"ServiceType\">user mode service</Data>\n      <Data Name=\"StartType\">auto start</Data>\n      <Data Name=\"AccountName\">LocalSystem</Data>\n    </EventData>\n  </Event>",
+      "detections": [
+        {
+          "id": 18,
+          "title": "Suspicious service installation: 'WinUpdateHelper' on DC-01.lab.internal",
+          "severity": "high"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "limitations": {
+    "events_truncated": false,
+    "events_total": 1,
+    "events_included": 1,
+    "note": null
+  }
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Detection report: Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal — LogLens Report</title>
+<style>
+  :root { --ink:#17212b; --muted:#5b6b7b; --line:#d8e0e8; --bg:#f4f6f8; --card:#ffffff; --brand:#0f5c8c; --brand-ink:#0b3f61; --soft:#eef4f8; --warn:#8a4b00; --crit:#a51d2d; --ok:#1f6b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 22px 60px; }
+  header.cover { background: linear-gradient(135deg, #0d2b45, #124e78); color:#fff; border-radius: 14px; padding: 28px 30px; margin-bottom: 22px; }
+  header.cover .brand { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+  header.cover h1 { margin: 6px 0 8px; font-size: 27px; line-height: 1.2; }
+  header.cover .sub { opacity: .9; }
+  .cover-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
+  .cover-grid div { background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 9px 11px; }
+  .cover-grid span { display:block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+  nav.toc { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; }
+  nav.toc a { color: var(--brand); text-decoration: none; margin-right: 16px; white-space: nowrap; }
+  section { margin: 26px 0; }
+  h2 { font-size: 19px; margin: 0 0 4px; color: var(--brand-ink); border-bottom: 2px solid var(--line); padding-bottom: 7px; }
+  .section-note { color: var(--muted); margin: 6px 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  h3 { font-size: 15px; margin: 3px 0 8px; }
+  .eyebrow { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .badges { display:flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .badge { display:inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; letter-spacing: .02em; background: var(--soft); color: var(--brand-ink); border: 1px solid var(--line); }
+  .badge-sev-critical { background:#fbe4e7; color:#8f1424; border-color:#f0b8c0; }
+  .badge-sev-high { background:#fdeadd; color:#8a3b00; border-color:#f2c4a0; }
+  .badge-sev-medium { background:#fff4cc; color:#6d5200; border-color:#ecd88a; }
+  .badge-sev-low { background:#e6f2fb; color:#14517a; border-color:#b9d7ec; }
+  .badge-sev-info { background:#edf1f5; color:#425466; border-color:#cfd9e2; }
+  .badge-status-confirmed { background:#fbe4e7; color:#8f1424; }
+  .badge-status-false_positive, .badge-status-closed { background:#e8f3ec; color:#1c5b33; }
+  .badge-priority { background:#e8eefc; color:#24418f; }
+  .card.detection { border-left: 4px solid var(--brand); }
+  .card.evidence { border-left: 4px solid #9fb3c5; }
+  .detection-head, .evidence-head { display:flex; justify-content:space-between; gap: 14px; align-items:flex-start; }
+  .meta-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 18px; margin: 10px 0; font-size: 13px; }
+  .meta-label { display:block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .callout { padding: 10px 12px; border-radius: 8px; background: var(--soft); }
+  .callout.automated { background:#fff8e8; border:1px solid #f0dfb2; color:#4c3a0b; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .entity-list { display:grid; gap: 5px; font-size: 13px; margin-top: 8px; }
+  .evidence-links a, .timeline a { color: var(--brand); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--brand-ink); }
+  pre.raw { background:#0f1b26; color:#dbe7f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font: 12px/1.5 Consolas, "Cascadia Mono", monospace; margin: 8px 0 0; }
+  code { background:#eef2f6; padding: 1px 5px; border-radius: 4px; font: 12px Consolas, monospace; word-break: break-word; }
+  .stats-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .stat { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 13px 15px; }
+  .stat .num { font-size: 25px; font-weight: 800; color: var(--brand-ink); line-height: 1.1; }
+  .stat .lbl { color: var(--muted); font-size: 12px; }
+  .two-col { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .bar-row { display:grid; grid-template-columns: 92px 1fr 34px; gap: 8px; align-items:center; margin: 5px 0; font-size: 12px; }
+  .bar-track { height: 9px; background:#e8eef3; border-radius: 99px; overflow:hidden; }
+  .bar-fill { display:block; height:100%; background: var(--brand); border-radius: 99px; }
+  .bar-fill.sev-critical { background:#b42336; } .bar-fill.sev-high { background:#d9641c; } .bar-fill.sev-medium { background:#c79a12; } .bar-fill.sev-low { background:#3d7eaa; } .bar-fill.sev-info { background:#8798a8; }
+  .bar-value { text-align:right; font-weight: 700; }
+  ol.timeline { list-style:none; padding:0; margin: 10px 0 0; border-left: 2px solid var(--line); margin-left: 8px; }
+  ol.timeline li { position: relative; padding: 0 0 16px 18px; }
+  ol.timeline li::before { content:""; position:absolute; left:-6px; top:5px; width:10px; height:10px; border-radius:50%; background: var(--brand); border:2px solid #fff; }
+  .timeline-time { font: 12px Consolas, monospace; color: var(--muted); }
+  .timeline-title { font-weight: 600; }
+  .timeline-detections { margin-top: 5px; }
+  .det-chip { display:inline-block; background:#fff3d6; border:1px solid #ecd28f; color:#5f4500 !important; border-radius: 999px; padding: 1px 8px; font-size: 11px; text-decoration:none; margin: 2px 4px 0 0; }
+  table { width:100%; border-collapse: collapse; font-size: 12.5px; background: var(--card); border:1px solid var(--line); border-radius: 8px; overflow:hidden; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .note { border-left: 4px solid #7a8fa3; }
+  .note-meta { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+  .note-body { white-space: pre-wrap; }
+  .disclaimer { background:#fff8e8; border:1px solid #f0dfb2; border-radius: 10px; padding: 12px 16px; font-size: 13px; color:#4c3a0b; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media print { body { background:#fff; } .page { max-width:none; padding: 0; } .card, .stat, nav.toc { break-inside: avoid; } details { display:block; } details > summary { display:none; } pre.raw { background:#f4f6f8; color:#111; border:1px solid #ccc; } header.cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <div class="brand">LogLens · Security Log Analysis Report</div>
+    <h1>Detection report: Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal</h1>
+    <div class="sub">Operation Quiet Harbor — Lab Investigation · Detection finding report</div>
+    <div class="cover-grid">
+      <div><span>Report ID</span>rpt_d30cf625-8dec-4193-84e0-c8be972df3ee</div>
+      <div><span>Generated (UTC)</span>2026-12-30T12:00:00.000Z</div>
+      <div><span>Generated by</span>LogLens Example Generator</div>
+      <div><span>Scope</span>detection</div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Report contents">
+    <a href="#summary">Summary</a><a href="#findings">Automated findings</a><a href="#timeline">Timeline</a><a href="#events">Raw evidence</a><a href="#notes">Analyst notes</a><a href="#methodology">Methodology &amp; scope</a>
+  </nav>
+
+  <div class="disclaimer"><strong>Evidence vs. conclusions:</strong> Raw log evidence consists of the original imported files (preserved byte-for-byte in evidence storage) and the verbatim raw records shown in the Evidence section. Normalized event fields are a convenience interpretation of those records. Automated conclusions consist of detection findings, explanations, confidence, priority, and summaries produced by LogLens rules. They are heuristic leads, not confirmed facts. Only an analyst can confirm an incident, and analyst triage status is shown alongside each finding.</div>
+
+  <section id="summary">
+    <h2>1. Summary</h2>
+    <p>This report covers investigation &quot;Operation Quiet Harbor — Lab Investigation&quot; and 1 normalized event(s) from 7 import(s). LogLens generated 1 automated detection finding(s): 1 currently active, 1 rated high or critical, 0 marked confirmed by an analyst, and 0 marked false positive. Highest-priority automated leads: &quot;Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal&quot; (P2 – High, confidence 80%). Automated findings are heuristic leads derived from log patterns. They are not confirmed security incidents unless an analyst has explicitly triaged and confirmed them. Validate conclusions against the raw log evidence, change records, and endpoint or network context.</p>
+    <div class="stats-grid">
+      <div class="stat"><div class="num">1</div><div class="lbl">Normalized events in scope</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Automated findings (1 active)</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Active findings awaiting confirmation</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">Findings marked false positive</div></div>
+    </div>
+    <div class="two-col" style="margin-top:14px">
+      <div class="card">
+        <h3>Automated findings by severity</h3>
+        <div class="bar-row"><span class="bar-label">critical</span><span class="bar-track"><span class="bar-fill sev-critical" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">high</span><span class="bar-track"><span class="bar-fill sev-high" style="width:100%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">medium</span><span class="bar-track"><span class="bar-fill sev-medium" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">low</span><span class="bar-track"><span class="bar-fill sev-low" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">info</span><span class="bar-track"><span class="bar-fill sev-info" style="width:0%"></span></span><span class="bar-value">0</span></div>
+        <h3 style="margin-top:14px">Finding triage status</h3>
+        <div class="bar-row"><span class="bar-label">open</span><span class="bar-track"><span class="bar-fill " style="width:100%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">investigating</span><span class="bar-track"><span class="bar-fill " style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">confirmed</span><span class="bar-track"><span class="bar-fill " style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">false positive</span><span class="bar-track"><span class="bar-fill " style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">closed</span><span class="bar-track"><span class="bar-fill " style="width:0%"></span></span><span class="bar-value">0</span></div>
+      </div>
+      <div class="card">
+        <h3>Events in scope by severity</h3>
+        <div class="bar-row"><span class="bar-label">critical</span><span class="bar-track"><span class="bar-fill sev-critical" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">high</span><span class="bar-track"><span class="bar-fill sev-high" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">medium</span><span class="bar-track"><span class="bar-fill sev-medium" style="width:100%"></span></span><span class="bar-value">1</span></div><div class="bar-row"><span class="bar-label">low</span><span class="bar-track"><span class="bar-fill sev-low" style="width:0%"></span></span><span class="bar-value">0</span></div><div class="bar-row"><span class="bar-label">info</span><span class="bar-track"><span class="bar-fill sev-info" style="width:0%"></span></span><span class="bar-value">0</span></div>
+        <h3 style="margin-top:14px">Events by type</h3>
+        <div class="bar-row"><span class="bar-label">service</span><span class="bar-track"><span class="bar-fill " style="width:100%"></span></span><span class="bar-value">1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="findings">
+    <h2>2. Automated findings and explanations</h2>
+    <p class="section-note">This section contains <strong>automated conclusions</strong> produced by detection rules. Each finding lists its confidence, priority, explanation, evidence summary, and analyst triage status. None of these findings should be treated as a confirmed incident without analyst validation.</p>
+    
+  <article class="card detection" id="detection-18">
+    <div class="detection-head">
+      <div>
+        <div class="eyebrow">Automated finding · unexpected-service-activity</div>
+        <h3>Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal</h3>
+      </div>
+      <div class="badges"><span class="badge badge-sev-high">HIGH</span> <span class="badge badge-priority">P2 – High</span> <span class="badge badge-status-open">open</span></div>
+    </div>
+    <div class="meta-grid">
+      <div><span class="meta-label">Confidence</span><span>80% (Moderate)</span></div>
+      <div><span class="meta-label">First seen</span><span>2026-12-28T02:44:12.000Z</span></div>
+      <div><span class="meta-label">Last seen</span><span>2026-12-28T02:44:12.000Z</span></div>
+      <div><span class="meta-label">Evidence events</span><span>1</span></div>
+    </div>
+    <p class="callout automated"><strong>Automated explanation (not a confirmed conclusion):</strong> A new service &#39;WinUpdateHelper&#39; was installed at 2026-12-28T02:44:12.000Z on DC-01.lab.internal under account &#39;LocalSystem&#39;. Red flags: the service binary or command references a suspicious path or interpreter. Observed binary/command: &quot;C:\Users\Public\updater.exe --silent&quot;. Verify the service against approved software deployment and change records; service installation alone is not proof of compromise.</p>
+    <p><strong>Evidence summary:</strong> Service &#39;WinUpdateHelper&#39; installed on DC-01.lab.internal with suspicious indicators.</p>
+    <p class="muted"><strong>Rule description:</strong> Flags service installations (especially from suspicious paths or with suspicious names), disruptive state changes (stop, failure, disable) for security-sensitive services, suspicious service names or paths, and bursts of service state changes on one host. Routine starts and reloads of security-sensitive services are deliberately ignored to limit noise. Service changes are common during maintenance, so findings are investigative leads rather than confirmed persistence.</p>
+    <div class="entity-list"><div><span class="meta-label">Usernames</span> <span class="badge badge-entity">LocalSystem</span></div><div><span class="meta-label">Hosts</span> <span class="badge badge-entity">DC-01.lab.internal</span></div><div><span class="meta-label">Services</span> <span class="badge badge-entity">WinUpdateHelper</span></div></div>
+    
+  </article>
+  </section>
+
+  <section id="timeline">
+    <h2>3. Timeline</h2>
+    <p class="section-note">Chronological view of normalized events in scope, with links to the raw evidence records and any automated findings that reference them. Times are UTC.</p>
+    <div class="card"><ol class="timeline">
+    <li>
+      <div class="timeline-time">2026-12-28T02:44:12.000Z</div>
+      <div class="timeline-body">
+        <div class="timeline-title"><a href="#event-115">windows_service_installed</a> <span class="badge badge-sev-medium">MEDIUM</span> <span class="muted">#115 · service · success</span></div>
+        <div>A service &#39;WinUpdateHelper&#39; was installed on DC-01.lab.internal (C:\Users\Public\updater.exe --silent)</div>
+        <div class="muted small">user: LocalSystem · host: DC-01.lab.internal · service: WinUpdateHelper</div>
+        <div class="timeline-detections"><a class="det-chip" href="#detection-18">Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal</a></div>
+      </div>
+    </li></ol></div>
+  </section>
+
+  <section id="events">
+    <h2>4. Raw log evidence</h2>
+    <p class="section-note">Each item below shows normalized fields alongside the <strong>verbatim raw record</strong> preserved from the original upload. Raw records are escaped and displayed as text; they are never executed or interpreted as markup.</p>
+    
+  <article class="card evidence" id="event-115">
+    <div class="evidence-head">
+      <div>
+        <div class="eyebrow">Raw evidence · Event #115 · line 3</div>
+        <h3>2026-12-28T02:44:12.000Z · windows_service_installed</h3>
+      </div>
+      <div class="badges"><span class="badge badge-sev-medium">MEDIUM</span> <span class="badge badge-neutral">service / success</span></div>
+    </div>
+    <div class="meta-grid">
+      <div><span class="meta-label">Source</span><span>System (windows_event)</span></div>
+      <div><span class="meta-label">Host</span><span>DC-01.lab.internal</span></div>
+      <div><span class="meta-label">User / actor / target</span><span>LocalSystem / LocalSystem</span></div>
+      <div><span class="meta-label">Network</span><span>—</span></div>
+      <div><span class="meta-label">Process / service</span><span>WinUpdateHelper</span></div>
+      <div><span class="meta-label">Review status</span><span>unreviewed</span></div>
+    </div>
+    <p><span class="meta-label">Command</span> <code>C:\Users\Public\updater.exe --silent</code></p>
+    <p><span class="meta-label">Normalized message</span> A service &#39;WinUpdateHelper&#39; was installed on DC-01.lab.internal (C:\Users\Public\updater.exe --silent)</p>
+    <p class="evidence-links"><strong>Referenced by automated findings:</strong> <a href="#detection-18">Suspicious service installation: &#39;WinUpdateHelper&#39; on DC-01.lab.internal</a></p>
+    <details>
+      <summary>Verbatim raw log record</summary>
+      <pre class="raw">&lt;Event xmlns=&quot;http://schemas.microsoft.com/win/2004/08/events/event&quot;&gt;
+    &lt;System&gt;
+      &lt;Provider Name=&quot;Service Control Manager&quot; Guid=&quot;{555908d1-a6d7-4695-8e1e-26931d2012f4}&quot; EventSourceName=&quot;Service Control Manager&quot;/&gt;
+      &lt;EventID Qualifiers=&quot;16384&quot;&gt;7045&lt;/EventID&gt;
+      &lt;Version&gt;0&lt;/Version&gt;
+      &lt;Level&gt;4&lt;/Level&gt;
+      &lt;Task&gt;0&lt;/Task&gt;
+      &lt;Opcode&gt;0&lt;/Opcode&gt;
+      &lt;Keywords&gt;0x8080000000000000&lt;/Keywords&gt;
+      &lt;TimeCreated SystemTime=&quot;2026-12-28T02:44:12.0000000Z&quot;/&gt;
+      &lt;EventRecordID&gt;88213&lt;/EventRecordID&gt;
+      &lt;Correlator/&gt;
+      &lt;Execution ProcessID=&quot;752&quot; ThreadID=&quot;812&quot;/&gt;
+      &lt;Channel&gt;System&lt;/Channel&gt;
+      &lt;Computer&gt;DC-01.lab.internal&lt;/Computer&gt;
+      &lt;Security UserID=&quot;S-1-5-18&quot;/&gt;
+    &lt;/System&gt;
+    &lt;EventData&gt;
+      &lt;Data Name=&quot;ServiceName&quot;&gt;WinUpdateHelper&lt;/Data&gt;
+      &lt;Data Name=&quot;ImagePath&quot;&gt;C:\Users\Public\updater.exe --silent&lt;/Data&gt;
+      &lt;Data Name=&quot;ServiceType&quot;&gt;user mode service&lt;/Data&gt;
+      &lt;Data Name=&quot;StartType&quot;&gt;auto start&lt;/Data&gt;
+      &lt;Data Name=&quot;AccountName&quot;&gt;LocalSystem&lt;/Data&gt;
+    &lt;/EventData&gt;
+  &lt;/Event&gt;</pre>
+    </details>
+  </article>
+  </section>
+
+  <section id="notes">
+    <h2>5. Analyst notes</h2>
+    <div class="card"><p class="muted">No analyst notes were recorded for this scope.</p></div>
+  </section>
+
+  <section id="methodology">
+    <h2>6. Methodology, sources, and limitations</h2>
+    <div class="card">
+      <p><strong>Investigation:</strong> Operation Quiet Harbor — Lab Investigation (status: open; correlation window: 30 minutes). Mixed lab dataset for LogLens: normal Linux and Windows activity alongside an external SSH/RDP password-guessing sequence, suspicious privileged commands, a newly created backdoor account, a suspicious service installation, encoded PowerShell, C2-style network traffic, and an audit log clear. Includes benign activity that may legitimately trigger findings so false-positive triage can be practiced.</p>
+      <p><strong>Timestamp handling:</strong> all event timestamps are normalized to UTC ISO-8601. Timestamps without an explicit timezone are interpreted as UTC; classic syslog entries without a year infer the year from the analysis date and roll back one year when the date would be in the future.</p>
+      <p><strong>Normalization:</strong> normalized fields and action labels are derived from source-specific parsers (Linux auth/syslog, Windows JSON/XML/EVTX, JSON, CSV/TSV, key=value) and do not replace the original raw record.</p>
+      <table>
+        <thead><tr><th>Import</th><th>Format</th><th>Status</th><th>Records</th><th>Imported</th><th>Duplicates</th><th>Malformed</th></tr></thead>
+        <tbody><tr><td>linux-auth.log</td><td>linux_auth</td><td>completed</td><td>46</td><td>46</td><td>0</td><td>0</td></tr><tr><td>linux-syslog.log</td><td>linux_syslog</td><td>completed</td><td>38</td><td>38</td><td>0</td><td>0</td></tr><tr><td>windows-security-events.json</td><td>windows_json</td><td>completed</td><td>30</td><td>30</td><td>0</td><td>0</td></tr><tr><td>windows-system-events.xml</td><td>windows_xml</td><td>completed</td><td>7</td><td>7</td><td>0</td><td>0</td></tr><tr><td>app-network.jsonl</td><td>jsonl</td><td>completed</td><td>14</td><td>14</td><td>0</td><td>0</td></tr><tr><td>generic-security.log</td><td>kv</td><td>completed</td><td>11</td><td>11</td><td>0</td><td>0</td></tr><tr><td>cloud-audit.csv</td><td>csv</td><td>completed</td><td>11</td><td>11</td><td>0</td><td>0</td></tr></tbody>
+      </table>
+      <p class="muted small" style="margin-top:10px">LogLens is an educational and lab-oriented analysis tool. Detection rules encode heuristics with configurable thresholds; they can produce false positives and false negatives. This report does not replace expert judgment, forensic preservation procedures, or an incident response plan.</p>
+    </div>
+  </section>
+
+  <footer>
+    Generated by LogLens at 2026-12-30T12:00:00.000Z (UTC). Report ID rpt_d30cf625-8dec-4193-84e0-c8be972df3ee. This document is self-contained and contains no executable scripts.
+  </footer>
+</div>
+</body>
+</html>

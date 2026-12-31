@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7045</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T02:44:12.0000000Z"/>
+      <EventRecordID>88213</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>DC-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="ServiceName">WinUpdateHelper</Data>
+      <Data Name="ImagePath">C:\Users\Public\updater.exe --silent</Data>
+      <Data Name="ServiceType">user mode service</Data>
+      <Data Name="StartType">auto start</Data>
+      <Data Name="AccountName">LocalSystem</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7040</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T02:44:20.0000000Z"/>
+      <EventRecordID>88214</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>DC-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="ServiceName">WinUpdateHelper</Data>
+      <Data Name="StartTypeOld">demand start</Data>
+      <Data Name="StartTypeNew">auto start</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7036</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T02:44:21.0000000Z"/>
+      <EventRecordID>88215</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>DC-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="param1">WinUpdateHelper</Data>
+      <Data Name="param2">running</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7036</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T07:50:10.0000000Z"/>
+      <EventRecordID>88301</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>DC-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="param1">Windows Update</Data>
+      <Data Name="param2">running</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7045</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T10:12:00.0000000Z"/>
+      <EventRecordID>88350</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>FS-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="ServiceName">CorpBackupAgent</Data>
+      <Data Name="ImagePath">C:\Program Files\CorpBackup\agent.exe</Data>
+      <Data Name="ServiceType">user mode service</Data>
+      <Data Name="StartType">auto start</Data>
+      <Data Name="AccountName">LAB\svc-backup</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7036</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T10:12:02.0000000Z"/>
+      <EventRecordID>88351</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>FS-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="param1">CorpBackupAgent</Data>
+      <Data Name="param2">running</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager" Guid="{555908d1-a6d7-4695-8e1e-26931d2012f4}" EventSourceName="Service Control Manager"/>
+      <EventID Qualifiers="16384">7036</EventID>
+      <Version>0</Version>
+      <Level>4</Level>
+      <Task>0</Task>
+      <Opcode>0</Opcode>
+      <Keywords>0x8080000000000000</Keywords>
+      <TimeCreated SystemTime="2026-12-28T10:15:30.0000000Z"/>
+      <EventRecordID>88360</EventRecordID>
+      <Correlator/>
+      <Execution ProcessID="752" ThreadID="812"/>
+      <Channel>System</Channel>
+      <Computer>FS-01.lab.internal</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="param1">Print Spooler</Data>
+      <Data Name="param2">running</Data>
+    </EventData>
+  </Event>
+</Events>

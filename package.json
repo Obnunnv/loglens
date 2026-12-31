@@ -1,0 +1,27 @@
+{
+  "name": "loglens",
+  "version": "1.0.0",
+  "description": "LogLens — a lightweight security log analysis and investigation platform for students, home labs, and security enthusiasts.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "generate:samples": "node scripts/generate-samples.js",
+    "generate:reports": "node scripts/generate-example-reports.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:ui": "node scripts/ui-smoke.js"
+  },
+  "dependencies": {
+    "@ts-evtx/core": "^1.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

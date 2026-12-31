@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-30T12:00:00.000Z",
+  "investigation": {
+    "id": "inv_9f120e7f-62d1-4413-aaff-154aebb75171",
+    "name": "Operation Quiet Harbor — Lab Investigation"
+  },
+  "reports": [
+    "example-investigation-report.html",
+    "example-investigation-report.json",
+    "example-detection-report-account-backdoor.html",
+    "example-detection-report-account-backdoor.json",
+    "example-detection-report-bruteforce-success.html",
+    "example-detection-report-bruteforce-success.json",
+    "example-detection-report-service-install.html",
+    "example-detection-report-service-install.json"
+  ]
+}

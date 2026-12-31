@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-30T00:00:00Z",
+  "reference_now": "2026-12-30T23:59:00.000Z",
+  "event_date": "2026-12-28",
+  "files": [
+    {
+      "name": "linux-auth.log",
+      "lines": 46,
+      "bytes": 5216
+    },
+    {
+      "name": "linux-syslog.log",
+      "lines": 38,
+      "bytes": 6804
+    },
+    {
+      "name": "windows-security-events.json",
+      "lines": 788,
+      "bytes": 25722
+    },
+    {
+      "name": "windows-system-events.xml",
+      "lines": 164,
+      "bytes": 6462
+    },
+    {
+      "name": "app-network.jsonl",
+      "lines": 14,
+      "bytes": 4612
+    },
+    {
+      "name": "generic-security.log",
+      "lines": 11,
+      "bytes": 2649
+    },
+    {
+      "name": "cloud-audit.csv",
+      "lines": 12,
+      "bytes": 1906
+    }
+  ]
+}
